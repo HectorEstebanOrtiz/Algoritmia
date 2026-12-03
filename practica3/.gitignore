@@ -1,0 +1,6 @@
+# OR-Tools precompilado (demasiado grande para GitHub): descargarlo en ./ortools
+ortools/
+
+# Compilacion
+build/
+*.exe
