@@ -1,0 +1,41 @@
+Encargos (N): 25
+Incompatibilidades (M): 150
+Beneficio total: 1378.06
+
+=== Pricing ===
+Encargos excluidos (22): 15 25 6 20 12 19 1 21 11 2 9 3 14 5 4 10 13 23 24 22 8 18
+Peso excluido:       1182.18
+Beneficio obtenido:  195.88
+Tiempo de ejecucion: 0.0215 ms
+
+Variable x_1 = 0.5
+Variable x_2 = 0.5
+Variable x_3 = 0.5
+Variable x_4 = 0.5
+Variable x_5 = 0.5
+Variable x_6 = 0.5
+Variable x_7 = 0.5
+Variable x_8 = 0.5
+Variable x_9 = 0.5
+Variable x_10 = 0.5
+Variable x_11 = 0.5
+Variable x_12 = 0.5
+Variable x_13 = 0.5
+Variable x_14 = 0.5
+Variable x_15 = 0.5
+Variable x_16 = 0.5
+Variable x_17 = 0.5
+Variable x_18 = 0.5
+Variable x_19 = 0.5
+Variable x_20 = 0.5
+Variable x_21 = 0.5
+Variable x_22 = 0.5
+Variable x_23 = 0.5
+Variable x_24 = 0.5
+Variable x_25 = 0.5
+=== Programacion lineal ===
+Encargos excluidos (25): 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+Peso excluido:       1378.06
+Beneficio obtenido:  0
+Tiempo de ejecucion: 11.9931 ms
+

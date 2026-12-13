@@ -1,0 +1,116 @@
+Encargos (N): 100
+Incompatibilidades (M): 99
+Beneficio total: 5032.17
+
+=== Pricing ===
+Encargos excluidos (52): 11 98 58 68 71 70 49 3 94 38 43 26 21 57 46 42 63 45 34 1 56 28 8 30 72 65 51 17 2 40 85 89 5 23 50 62 19 93 12 25 9 69 91 82 20 86 13 10 7 92 33 27
+Peso excluido:       2171.88
+Beneficio obtenido:  2860.29
+Tiempo de ejecucion: 0.0077 ms
+
+Variable x_1 = 1
+Variable x_2 = 1
+Variable x_3 = 1
+Variable x_4 = 0
+Variable x_5 = 1
+Variable x_6 = 0
+Variable x_7 = 1
+Variable x_8 = 1
+Variable x_9 = 1
+Variable x_10 = 0
+Variable x_11 = 1
+Variable x_12 = 0
+Variable x_13 = 1
+Variable x_14 = 0
+Variable x_15 = 0
+Variable x_16 = 0
+Variable x_17 = 1
+Variable x_18 = 0
+Variable x_19 = 1
+Variable x_20 = 1
+Variable x_21 = 1
+Variable x_22 = 0
+Variable x_23 = 1
+Variable x_24 = 0
+Variable x_25 = 1
+Variable x_26 = 1
+Variable x_27 = 1
+Variable x_28 = 1
+Variable x_29 = 0
+Variable x_30 = 1
+Variable x_31 = 0
+Variable x_32 = 0
+Variable x_33 = 1
+Variable x_34 = 1
+Variable x_35 = 0
+Variable x_36 = 0
+Variable x_37 = 0
+Variable x_38 = 0
+Variable x_39 = 0
+Variable x_40 = 1
+Variable x_41 = 0
+Variable x_42 = 0
+Variable x_43 = 1
+Variable x_44 = 0
+Variable x_45 = 1
+Variable x_46 = 1
+Variable x_47 = 0
+Variable x_48 = 0
+Variable x_49 = 1
+Variable x_50 = 1
+Variable x_51 = 1
+Variable x_52 = 0
+Variable x_53 = 1
+Variable x_54 = 0
+Variable x_55 = 0
+Variable x_56 = 0
+Variable x_57 = 1
+Variable x_58 = 1
+Variable x_59 = 0
+Variable x_60 = 0
+Variable x_61 = 0
+Variable x_62 = 1
+Variable x_63 = 0
+Variable x_64 = 0
+Variable x_65 = 1
+Variable x_66 = 0
+Variable x_67 = 0
+Variable x_68 = 1
+Variable x_69 = 0
+Variable x_70 = 1
+Variable x_71 = 1
+Variable x_72 = 1
+Variable x_73 = 0
+Variable x_74 = 0
+Variable x_75 = 0
+Variable x_76 = 0
+Variable x_77 = 1
+Variable x_78 = 0
+Variable x_79 = 0
+Variable x_80 = 0
+Variable x_81 = 1
+Variable x_82 = 1
+Variable x_83 = 0
+Variable x_84 = 0
+Variable x_85 = 1
+Variable x_86 = 1
+Variable x_87 = 0
+Variable x_88 = 0
+Variable x_89 = 0
+Variable x_90 = 0
+Variable x_91 = 1
+Variable x_92 = 1
+Variable x_93 = 0
+Variable x_94 = 1
+Variable x_95 = 0
+Variable x_96 = 0
+Variable x_97 = 0
+Variable x_98 = 0
+Variable x_99 = 0
+Variable x_100 = 0
+=== Programacion lineal ===
+Encargos excluidos (45): 1 2 3 5 7 8 9 11 13 17 19 20 21 23 25 26 27 28 30 33 34 40 43 45 46 49 50 51 53 57 58 62 65 68 70 71 72 77 81 82 85 86 91 92 94
+Peso excluido:       1656.66
+Beneficio obtenido:  3375.51
+Tiempo de ejecucion: 9.1266 ms
+

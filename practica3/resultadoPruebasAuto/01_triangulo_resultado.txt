@@ -1,0 +1,19 @@
+Encargos (N): 3
+Incompatibilidades (M): 3
+Beneficio total: 6
+
+=== Pricing ===
+Encargos excluidos (3): 1 3 2
+Peso excluido:       6
+Beneficio obtenido:  0
+Tiempo de ejecucion: 0.0039 ms
+
+Variable x_1 = 0.5
+Variable x_2 = 0.5
+Variable x_3 = 0.5
+=== Programacion lineal ===
+Encargos excluidos (3): 1 2 3
+Peso excluido:       6
+Beneficio obtenido:  0
+Tiempo de ejecucion: 8.4561 ms
+

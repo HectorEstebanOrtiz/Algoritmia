@@ -13,7 +13,7 @@ void resolver(std::list<Vertice>& excluidos, double& pesoExcluidos, const grafo&
     
     std::vector<MPVariable*> x(g.vertices.size());
     for (size_t i = 0; i < g.vertices.size(); ++i) {
-        x[i] = solver->MakeBoolVar("x_" + std::to_string(g.vertices[i].id));
+        x[i] = solver->MakeNumVar(0.0, 1.0, "x_" + std::to_string(g.vertices[i].id));
     }
 
     for (const auto& [u, v] : g.aristas) { 
@@ -33,7 +33,8 @@ void resolver(std::list<Vertice>& excluidos, double& pesoExcluidos, const grafo&
     pesoExcluidos = 0.0;
     if (status == MPSolver::OPTIMAL || status == MPSolver::FEASIBLE) {
         for (size_t i = 0; i < g.vertices.size(); ++i) {
-            if (x[i]->solution_value() > 0.5) {
+            cout << "Variable x_" << g.vertices[i].id << " = " << x[i]->solution_value() << std::endl;
+            if (x[i]->solution_value() >= 0.5) {
                 excluidos.push_back(g.vertices[i]);
                 pesoExcluidos += g.vertices[i].peso;
             }
