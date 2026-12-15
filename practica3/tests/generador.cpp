@@ -1,4 +1,7 @@
-// Generador de casos de prueba para la practica 3.
+// AUTORES: Ciro Fustero Zumeta (NIP: 900506) y Hector Esteban Ortiz (NIP: 898030)
+//
+// Generador de casos de prueba para la practica 3. Con este programa hemos
+// generado todos los ficheros de la carpeta tests.
 // Uso: generador <carpeta_salida>
 //
 // Formato de cada fichero:
@@ -26,8 +29,11 @@ static string carpeta;
 static int generados = 0;
 
 // ---------------------------------------------------------------- pesos
+// Funcion que devuelve n pesos iguales a w.
 vector<double> pesosIguales(int n, double w = 1.0) { return vector<double>(n, w); }
 
+// Funcion que devuelve n pesos reales aleatorios entre lo y hi, redondeados
+// a dos decimales.
 vector<double> pesosUniformes(int n, double lo, double hi) {
     uniform_real_distribution<double> d(lo, hi);
     vector<double> w(n);
@@ -35,6 +41,7 @@ vector<double> pesosUniformes(int n, double lo, double hi) {
     return w;
 }
 
+// Funcion que devuelve n pesos enteros aleatorios entre lo y hi.
 vector<double> pesosEnteros(int n, int lo, int hi) {
     uniform_int_distribution<int> d(lo, hi);
     vector<double> w(n);
@@ -42,7 +49,8 @@ vector<double> pesosEnteros(int n, int lo, int hi) {
     return w;
 }
 
-// Log-uniforme: pesos de ordenes de magnitud muy distintos.
+// Funcion que devuelve n pesos aleatorios entre lo y hi con distribucion
+// log-uniforme, para tener pesos de ordenes de magnitud muy distintos.
 vector<double> pesosDispares(int n, double lo, double hi) {
     uniform_real_distribution<double> d(log(lo), log(hi));
     vector<double> w(n);
@@ -51,15 +59,16 @@ vector<double> pesosDispares(int n, double lo, double hi) {
 }
 
 // ---------------------------------------------------------------- grafos
+// Funcion que devuelve m aristas aleatorias distintas entre n vertices.
 Aristas aleatorio(int n, long long m) {
     long long maxM = 1LL * n * (n - 1) / 2;
     Aristas a;
-    if (m * 2 > maxM) {  // denso: enumerar todo y quedarse con m
+    if (m * 2 > maxM) {  // denso: enumeramos todas y nos quedamos con m
         for (int i = 0; i < n; ++i)
             for (int j = i + 1; j < n; ++j) a.push_back({i, j});
         shuffle(a.begin(), a.end(), rng);
         a.resize(m);
-    } else {  // disperso: muestreo con rechazo
+    } else {  // disperso: sacamos aristas al azar y descartamos las repetidas
         set<pair<int, int>> vistos;
         uniform_int_distribution<int> d(0, n - 1);
         while ((long long)a.size() < m) {
@@ -72,20 +81,25 @@ Aristas aleatorio(int n, long long m) {
     return a;
 }
 
+// Funcion que devuelve todas las aristas posibles entre n vertices
+// (barajadas, porque usamos aleatorio).
 Aristas completo(int n) { return aleatorio(n, 1LL * n * (n - 1) / 2); }
 
+// Funcion que devuelve las aristas de un camino 0-1-2-...-(n-1).
 Aristas camino(int n) {
     Aristas a;
     for (int i = 0; i + 1 < n; ++i) a.push_back({i, i + 1});
     return a;
 }
 
+// Funcion que devuelve las aristas de un ciclo de n vertices.
 Aristas ciclo(int n) {
     Aristas a = camino(n);
     a.push_back({n - 1, 0});
     return a;
 }
 
+// Funcion que devuelve las aristas de una estrella de n vertices.
 // Centro = vertice 0
 Aristas estrella(int n) {
     Aristas a;
@@ -93,6 +107,7 @@ Aristas estrella(int n) {
     return a;
 }
 
+// Funcion que devuelve las aristas de un grafo bipartito completo.
 // Lado A = 0..a-1, lado B = a..a+b-1
 Aristas bipartitoCompleto(int a, int b) {
     Aristas r;
@@ -101,6 +116,7 @@ Aristas bipartitoCompleto(int a, int b) {
     return r;
 }
 
+// Funcion que devuelve las aristas de un emparejamiento perfecto.
 // Parejas (0,1), (2,3), ...  -> M = N/2
 Aristas emparejamiento(int n) {
     Aristas a;
@@ -108,6 +124,8 @@ Aristas emparejamiento(int n) {
     return a;
 }
 
+// Funcion que devuelve las aristas de una rejilla de filas x cols vertices,
+// uniendo cada vertice con el de su derecha y el de debajo.
 Aristas rejilla(int filas, int cols) {
     Aristas a;
     for (int f = 0; f < filas; ++f)
@@ -119,13 +137,15 @@ Aristas rejilla(int filas, int cols) {
     return a;
 }
 
+// Funcion que devuelve las aristas de un arbol aleatorio de n vertices: cada
+// vertice i se une con uno anterior elegido al azar.
 Aristas arbolAleatorio(int n) {
     Aristas a;
     for (int i = 1; i < n; ++i) a.push_back({uniform_int_distribution<int>(0, i - 1)(rng), i});
     return a;
 }
 
-// k triangulos disjuntos (N = 3k, M = 3k)
+// Funcion que devuelve las aristas de k triangulos disjuntos (N = 3k, M = 3k).
 Aristas triangulos(int k) {
     Aristas a;
     for (int t = 0; t < k; ++t) {
@@ -138,6 +158,10 @@ Aristas triangulos(int k) {
 }
 
 // ---------------------------------------------------------------- salida
+// Funcion que escribe en la carpeta de salida el fichero nombre.txt con los
+// pesos w y las aristas a en el formato de entrada de la practica. Si barajar
+// es true, cambiamos el orden de las aristas al azar. Avisamos si el caso no
+// cumple las restricciones del enunciado.
 void escribir(const string& nombre, const vector<double>& w, Aristas a, bool barajar = true) {
     int n = (int)w.size();
     long long m = (long long)a.size();
@@ -163,6 +187,8 @@ void escribir(const string& nombre, const vector<double>& w, Aristas a, bool bar
     ++generados;
 }
 
+// Funcion principal: genera todos los casos de prueba en la carpeta que recibe
+// como argumento (o en la actual si no recibe ninguna).
 int main(int argc, char* argv[]) {
     carpeta = argc > 1 ? argv[1] : ".";
 
@@ -239,7 +265,7 @@ int main(int argc, char* argv[]) {
         long long anterior = 0;
         for (auto& d : dens) {
             long long m = max(min(d.m, maxM), (long long)(n + 1) / 2);
-            // En grafos pequenos el 10% puede quedar por debajo de 2N: se omite
+            // En grafos pequenos el 10% puede quedar por debajo de 2N: lo omitimos
             if (m <= anterior) continue;
             anterior = m;
             char nombre[64];

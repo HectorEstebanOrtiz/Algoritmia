@@ -1,3 +1,11 @@
+// AUTORES: Ciro Fustero Zumeta (NIP: 900506) y Hector Esteban Ortiz (NIP: 898030)
+
+// Programa principal de la practica 3. Leemos un fichero con los encargos y sus incompatibilidades, resolvemos el problema
+// con el algoritmo de pricing y con programacion lineal, y mostramos para cada uno los encargos rechazados, el beneficio 
+// perdido, el beneficio obtenido y el tiempo de ejecucion.
+
+// Uso: p3 <fichero_entrada>
+
 #include "Grafo.hpp"
 #include "lineal.hpp"
 #include "pricing.hpp"
@@ -8,12 +16,7 @@
 
 using namespace std;
 
-// Lee un fichero con el formato:
-//   N M
-//   b_1 ... b_N            (separados por tabulador, espacio o salto de línea)
-//   u v                    (M líneas, una por incompatibilidad)
-// Los encargos se numeran de 1 a N en el fichero; internamente se guardan
-// en g.vertices con idx = id - 1, y las aristas usan esos índices.
+// Funcion que lee el fichero de entrada y guarda en g el grafo de encargos
 bool leerGrafo(const string& fichero, grafo& g) {
     ifstream in(fichero);
     if (!in) {
@@ -21,11 +24,14 @@ bool leerGrafo(const string& fichero, grafo& g) {
         return false;
     }
 
+    // Leemos el numero de encargos (N) y de incompatibilidades (M)
     int N, M;
     if (!(in >> N >> M)) {
         cerr << "Error: no se pudo leer N y M\n";
         return false;
     }
+    // Si N o M se salen de los limites del enunciado solo avisamos, ya que
+    // los algoritmos funcionan igualmente
     if (N < 3 || N > 900) {
         cerr << "Aviso: N = " << N << " fuera del rango [3, 900]\n";
     }
@@ -37,6 +43,7 @@ bool leerGrafo(const string& fichero, grafo& g) {
     g.aristas.clear();
     g.vertices.reserve(N);
 
+    // Leemos el beneficio de cada encargo (el peso de su vertice)
     for (int i = 0; i < N; ++i) {
         double b;
         if (!(in >> b)) {
@@ -46,6 +53,8 @@ bool leerGrafo(const string& fichero, grafo& g) {
         g.vertices.push_back({i + 1, b});
     }
 
+    // Leemos primero todas las incompatibilidades para saber si los encargos
+    // empiezan en 0 o en 1 antes de convertirlas en aristas
     vector<pair<int, int>> pares;
     pares.reserve(M);
     bool hayCero = false;
@@ -59,7 +68,7 @@ bool leerGrafo(const string& fichero, grafo& g) {
         pares.push_back({u, v});
     }
 
-    // Por defecto los encargos van de 1..N; si aparece un 0, se asume 0..N-1.
+    // Por defecto los encargos van de 1..N; si aparece un 0, asumimos 0..N-1.
     const int desplazamiento = hayCero ? 0 : 1;
     for (auto [u, v] : pares) {
         int iu = u - desplazamiento, iv = v - desplazamiento;
@@ -72,7 +81,7 @@ bool leerGrafo(const string& fichero, grafo& g) {
     return true;
 }
 
-// Muestra un conjunto de encargos excluidos (cobertura) y su resumen.
+// Funcion que muestra por pantalla el resultado de un algoritmo
 void mostrarResultado(const string& nombre, const list<Vertice>& excluidos,
                       double pesoExcluidos, double total, double ms) {
     cout << "=== " << nombre << " ===\n";
@@ -84,6 +93,8 @@ void mostrarResultado(const string& nombre, const list<Vertice>& excluidos,
     cout << "Tiempo de ejecucion: " << ms << " ms\n\n";
 }
 
+// Funcion principal. Lee el fichero que recibe como argumento, ejecuta los dos
+// algoritmos sobre el mismo grafo y muestra sus resultados.
 int main(int argc, char* argv[]) {
     if (argc < 2) {
         cerr << "Uso: " << argv[0] << " <fichero_entrada>\n";
@@ -93,6 +104,7 @@ int main(int argc, char* argv[]) {
     grafo g;
     if (!leerGrafo(argv[1], g)) return 1;
 
+    // Beneficio total: lo que ganariamos si hicieramos todos los encargos
     double total = 0;
     for (const Vertice& v : g.vertices) total += v.peso;
 
@@ -100,17 +112,19 @@ int main(int argc, char* argv[]) {
     cout << "Incompatibilidades (M): " << g.aristas.size() << "\n";
     cout << "Beneficio total: " << total << "\n\n";
 
+    // Medimos los tiempos con un reloj monotono y los pasamos a milisegundos.
+    // No contamos la lectura del fichero, solo la ejecucion de cada algoritmo.
     using reloj = chrono::steady_clock;
     using ms = chrono::duration<double, milli>;
 
-    // Pricing (aproximado)
+    // Pricing (2-aproximado)
     double pesoPricing = 0;
     auto t0 = reloj::now();
     list<Vertice> exclPricing = pricing(g, pesoPricing);
     auto t1 = reloj::now();
     mostrarResultado("Pricing", exclPricing, pesoPricing, total, ms(t1 - t0).count());
 
-    // Programacion lineal entera (optimo)
+    // Programacion lineal (2-aproximado)
     list<Vertice> exclLineal;
     double pesoLineal = 0;
     t0 = reloj::now();

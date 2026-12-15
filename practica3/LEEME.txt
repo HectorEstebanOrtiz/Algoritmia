@@ -1,0 +1,30 @@
+Fustero Zumeta, Ciro	900506@unizar.es	a900506
+Esteban Ortiz, Hector	898030@unizar.es	a898030
+
+1. ORGANIZACION DEL CODIGO
+El codigo principal de la Practica se encuentra en el fichero main.cpp y los modulos pricing.cpp (pricing method) y lineal.cpp (programacion lineal), cada uno con su .hpp. La estructura del grafo de encargos esta en Grafo.hpp.
+El main lee el fichero de entrada, ejecuta los dos algoritmos sobre el mismo grafo, mide el tiempo de cada uno y muestra los encargos rechazados, el beneficio perdido y el beneficio obtenido.
+La programacion lineal usa la libreria OR-Tools de Google (version 9.15), que esta en la carpeta "ortools": en "ortools/linux" esta comprimida (.tar.gz) y los scripts la descomprimen solos la primera vez, y en "ortools/windows" esta la version para Windows.
+El codigo de analizador_resultados.cpp es un codigo adicional para que el script genere una tabla con los resultados de todas las pruebas.
+El codigo de tests/generador.cpp es el programa con el que hemos generado los ficheros de prueba.
+
+2. FORMATO DE ENTRADA
+El codigo funciona unicamente con ficheros que siguen la siguiente estructura:
+  1. La primera linea es N M, siendo N el numero de encargos (3 <= N <= 900) y M el numero de incompatibilidades (N/2 <= M <= N(N-1)/2).
+  2. La segunda linea tiene los N beneficios de los encargos separados por tabuladores.
+  3. Las siguientes M lineas son las incompatibilidades, cada una con los dos encargos (numerados de 1 a N) que no se pueden hacer a la vez.
+
+3. COMPILACION Y EJECUCION
+Para compilar hace falta CMake (version 3.20 o superior) y un compilador de C++17. En lab000 el script usa automaticamente el gcc-toolset mas nuevo que haya instalado, porque OR-Tools necesita un GCC moderno.
+Para la compilacion del codigo deberas de ejecutar el siguiente script en el mismo directorio de la practica3, dandole antes permisos con "chmod u+x compilar.sh":
+  # ./compilar.sh
+
+Y para ejecutarla deberas de usar:
+  # ./p3 fichero_de_prueba.txt
+
+O simplemente puedes ejecutar el script ejecutar3.sh dandole antes permisos con "chmod u+x ejecutar3.sh", lo cual compilara y ejecutara el codigo con todos los ficheros que haya en la carpeta "tests" y dejando los resultados en la carpeta "resultadoPruebasAuto" y una tabla resumen en el fichero "tablaResultados.txt" generado en el mismo directorio donde lo ejecutes.
+La primera vez que se ejecuta cualquiera de los dos scripts se descomprime OR-Tools en "ortools/linux", lo cual puede tardar unos minutos.
+En Windows se puede usar ejecutar3.bat, que hace lo mismo que ejecutar3.sh (necesita CMake y Visual Studio o sus Build Tools).
+
+4. PRUEBAS
+Todas las pruebas se encuentran por defecto en la carpeta "tests" (74 ficheros), hay algunas bastante pesadas para la programacion lineal (las densas de muchos encargos y "74_completo_900.txt" tardan varios segundos) asi que si quieres que el script no las ejecute sacalas de la carpeta.
